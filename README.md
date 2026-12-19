@@ -6,7 +6,9 @@ A digital restaurant menu that customers open from a QR code, with no app to ins
 
 **Customers**
 - Book-style menu: one category per page. Swipe left or right (or use the buttons, dots or arrow keys) to turn the page. The header and search bar stay on top and the header tucks away as you scroll the dishes
-- Photos (up to 8 per item), descriptions and ingredients on each dish card
+- Photos (up to 8 per item), descriptions and ingredients on each dish card. A strip of small thumbnails sits under the big photo: tap one to change the photo. Dishes with a 3D model get a "3D" thumbnail at the front that shows the real model slowly turning and opens the 3D view when tapped
+- Photo viewer: tap a photo and it grows to full screen. Double-tap or pinch to zoom, swipe sideways for the next photo, swipe down or tap outside to close
+- The dish card stays where you left it: opening My list or the 3D view from a card only hides it, and it comes back as it was (same photo, same scroll spot)
 - 3D view and AR for dishes with a 3D model (`.glb`): spin the dish on a floor grid, or see it on your own table (see "3D view and AR" below)
 - Quick menu: questions made from the menu itself (type of dish, ingredients, tags, price) narrow the dishes to the customer's mood and what they want to avoid
 - "My list": tap + on a dish to collect what you want, then show the list to staff (saved on the phone, no ordering happens in the app). With dishes in the list, the bottom bar's My list tab first opens a small panel (dishes with - / +, and the total) with an "Open My list" button for the full page
@@ -17,7 +19,7 @@ A digital restaurant menu that customers open from a QR code, with no app to ins
 - iPhone-style rubber band scrolling on every scrolling area (see "Motion and feel" below)
 
 **Owner (admin page)**
-- Add, edit and delete items; rename, merge, reorder and delete categories (the first category is the first page of the customer menu)
+- Add, edit and delete items, and search the item list by name, category, description, ingredient or tag; rename, merge, reorder and delete categories (the first category is the first page of the customer menu)
 - Upload photos (JPG, PNG, WebP) and 3D models
 - 3D model fixer for textures, real size and effects
 - Quick menu tab: the app writes the questions from your menu; you review, reword, reorder, switch off or add your own, and save
@@ -73,13 +75,13 @@ On the static site the menu is read from `menu.json`, ratings are read-only, and
 - `public/qr-print.html`: printable QR code page
 - `public/css/style.css`: main styling; `public/css/mini-list.css`: the My list panel
 - `public/js/`: browser scripts
-  - Menu: `menu.js` (menu, settings menu, theme switch, ratings, dish QR), `pager.js` (book-style pages), `marquee.js` (moving names), `quick.js` (Quick menu screens and bottom bar), `quick-gen.js` (question maker shared by customer page, admin and server), `list.js` and `mini-list.js` (My list and its panel)
+  - Menu: `menu.js` (menu, dish card and its thumbnails, settings menu, theme switch, ratings, dish QR), `photo-viewer.js` (full-screen photo viewer with zoom), `pager.js` (book-style pages), `marquee.js` (moving names), `quick.js` (Quick menu screens and bottom bar), `quick-gen.js` (question maker shared by customer page, admin and server), `list.js` and `mini-list.js` (My list and its panel)
   - Motion: `spring.js` (spring motion and the bottom cards), `rubber.js` (rubber band scrolling)
   - 3D and AR: `viewer.js` (3D view screen), `viewer-add.js` (add a dish from the picker or the QR scanner), `ar-guide.js` (finds the table in AR), `virtual-table.js` (3D tables), `dish-drag.js` (move dishes on the floor), `floor-grid.js` (floor grid), `glb-tools.js` (read, merge and fix `.glb` files)
   - Admin: `admin.js`, `admin-quick.js` (Quick menu tab), `glb-fixer.js` (3D model fixer)
   - Libraries: `qrcode.min.js` (draws QR codes), `jsqr.min.js` (QR scanner for browsers without a built-in one; licence in `jsqr.LICENSE.txt`)
 - `public/images/`: uploaded photos; `public/images/Tables/` holds the table preview pictures
-- `public/models/`: uploaded 3D models and the four 3D tables (`table-brown-round.glb`, `table-brown-square.glb`, `table-white-round.glb`, `table-white-square.glb`)
+- `public/models/`: uploaded 3D models (the file name can note the dish's real size, for example `amaricano_17cm.glb`) and the four 3D tables (`table-brown-round.glb`, `table-brown-square.glb`, `table-white-round.glb`, `table-white-square.glb`)
 - `.github/workflows/pages.yml`: publishes the customer menu to GitHub Pages
 - `start-all.bat`, `start-menu.bat`, `start-tunnel.ps1`: Windows launch helpers
 
